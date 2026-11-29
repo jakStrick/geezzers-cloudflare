@@ -1,6 +1,6 @@
 // Admin page: sign in, moderate comments, and create or edit video posts.
 
-import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js?v=3";
+import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js?v=4";
 
 const $ = (id) => document.getElementById(id);
 
@@ -93,6 +93,8 @@ async function startLoginCheck() {
 			loginCheck.widgetId = window.turnstile.render("#login-turnstile", {
 				sitekey: loginCheck.siteKey,
 				action: "login",
+				theme: "light",
+				size: "flexible",
 				callback: (token) => (loginCheck.token = token),
 				"expired-callback": () => (loginCheck.token = null),
 				"error-callback": () => (loginCheck.token = null),

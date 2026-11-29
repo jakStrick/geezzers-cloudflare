@@ -2,7 +2,7 @@
 
 import {
 	h, api, formatDate, formatDuration, timeAgo, plural, textToParagraphs, externalLink,
-} from "./site.js?v=3";
+} from "./site.js?v=4";
 
 const slug = decodeURIComponent(location.pathname.replace(/\/$/, "").split("/").pop() || "");
 const $ = (id) => document.getElementById(id);
@@ -304,6 +304,8 @@ function loadTurnstile(siteKey) {
 		turnstile.widgetId = window.turnstile.render("#turnstile-box", {
 			sitekey: siteKey,
 			action: "comment",
+			theme: "light",
+			size: "flexible",
 			callback: (token) => (turnstile.token = token),
 			"expired-callback": () => (turnstile.token = null),
 			"error-callback": () => (turnstile.token = null),
