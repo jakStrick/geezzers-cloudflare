@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>The Geezzers' Gazzette</title>
+		<meta name="description" content="A video discussion from The Geezzers' Gazzette." />
+		<meta property="og:title" content="The Geezzers' Gazzette" />
+		<meta property="og:description" content="A video discussion from The Geezzers' Gazzette." />
+		<meta property="og:type" content="article" />
+		<meta property="og:url" content="" />
+		<meta property="og:image" content="" />
+		<link rel="icon" href="/favicon.ico" sizes="any" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="stylesheet" href="/assets/css/styles.css" />
+	</head>
+	<body>
+		<header>
+			<div class="header-top">
+				<span class="date-ticker" id="current-date"></span>
+			</div>
+		</header>
+		<div class="navbar-container">
+			<div id="navbar-placeholder"></div>
+		</div>
+
+		<div class="container container-single">
+			<main>
+				<a class="back-link" href="/">All videos</a>
+				<div id="post-status" class="status-box" role="status">Loading…</div>
+
+				<article class="main-article" id="post" hidden>
+					<div class="article-header-main">
+						<span class="article-category" id="post-category" hidden></span>
+						<h1 id="post-title"></h1>
+						<div class="article-meta"><span id="post-meta"></span></div>
+					</div>
+
+					<div class="video-frame" id="video-frame" hidden>
+						<video id="post-video" controls preload="metadata" playsinline></video>
+					</div>
+
+					<div class="article-full-content">
+						<p class="article-lead" id="post-excerpt" hidden></p>
+						<div id="post-content"></div>
+
+						<section class="source-block" id="post-sources" hidden>
+							<h3>Sources for this video</h3>
+							<p class="hint">
+								We hold ourselves to the same standard we ask of you. Check
+								our work.
+							</p>
+							<ol class="source-list" id="post-source-list"></ol>
+						</section>
+					</div>
+
+					<section class="comments-section" id="discussion">
+						<h3 class="comments-header">
+							Discussion <span class="comment-count" id="comment-count"></span>
+						</h3>
+
+						<div class="comment-policy">
+							<strong>Before you comment:</strong> this is a place for serious
+							discussion.
+							<ul>
+								<li>
+									Back up what you say with at least one factual source:
+									original reporting, official documents or data.
+								</li>
+								<li>
+									Social media posts, memes, screenshots and shortened links
+									are not sources.
+								</li>
+								<li>Argue the point, not the person, and stay on topic.</li>
+								<li>
+									A moderator reads every comment and checks its sources
+									before it appears.
+								</li>
+							</ul>
+							<a href="/standards" target="_blank">Read the full Discussion Standards</a>
+						</div>
+
+						<div id="form-home">
+							<form class="comment-form" id="comment-form" novalidate>
+								<h4 class="form-title" id="form-title">Add to the discussion</h4>
+								<div class="reply-banner" id="reply-banner" hidden>
+									<span>Replying to <strong id="reply-name"></strong></span>
+									<button type="button" class="link-btn" id="cancel-reply">Cancel reply</button>
+								</div>
+
+								<div class="form-row">
+									<label class="field">
+										<span class="field-label">Name</span>
+										<input type="text" name="author_name" class="comment-name" maxlength="60" autocomplete="name" required />
+									</label>
+									<label class="field">
+										<span class="field-label">Email <span class="hint">(never published)</span></span>
+										<input type="email" name="author_email" class="comment-name" maxlength="254" autocomplete="email" required />
+									</label>
+								</div>
+
+								<label class="field">
+									<span class="field-label">Your comment</span>
+									<textarea name="content" class="comment-text" maxlength="5000" required placeholder="Make your point, and say what your sources show."></textarea>
+								</label>
+								<div class="char-count" id="char-count"></div>
+
+								<fieldset class="sources-fieldset">
+									<legend>Your sources <span class="hint">(at least one is required)</span></legend>
+									<p class="hint">
+										Paste the full link to the page you are citing, and say in
+										a few words what it supports.
+									</p>
+									<div id="source-rows"></div>
+									<button type="button" class="link-btn" id="add-source">+ Add another source</button>
+								</fieldset>
+
+								<div class="hp-field" aria-hidden="true">
+									<label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+								</div>
+
+								<label class="check-field">
+									<input type="checkbox" name="rules_accepted" required />
+									<span>
+										I have read the
+										<a href="/standards" target="_blank">Discussion Standards</a>
+										and my comment follows them.
+									</span>
+								</label>
+
+								<div id="turnstile-box"></div>
+								<div class="form-errors" id="form-errors" role="alert" hidden></div>
+
+								<button class="comment-submit" type="submit" id="comment-submit">Submit for review</button>
+							</form>
+							<div class="form-success" id="form-success" role="status" hidden></div>
+						</div>
+
+						<div class="existing-comments" id="comments"></div>
+					</section>
+				</article>
+			</main>
+		</div>
+
+		<footer id="footer-placeholder"></footer>
+		<script type="module" src="/assets/js/post.js"></script>
+	</body>
+</html>

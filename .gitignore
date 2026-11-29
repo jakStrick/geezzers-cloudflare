@@ -50,3 +50,9 @@ secrets.json
 *.bak
 *.swp
 *~
+# Local secrets for wrangler
+.dev.vars
+.dev.vars.*
+
+# Database backups
+backups/

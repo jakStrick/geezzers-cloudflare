@@ -1,15 +1,15 @@
 {
 	"name": "geezzers-cloudflare",
-	"version": "1.0.0",
-	"description": "The Geezzers' Gazzette - Cloudflare Edition",
+	"version": "2.0.0",
+	"description": "The Geezzers' Gazzette - video posts with sourced, moderated discussion",
 	"author": "The Geezzers",
-	"license": "MIT",
+	"license": "UNLICENSED",
+	"private": true,
 	"scripts": {
-		"dev": "npx wrangler pages dev ./public --local --d1=geezzers-db",
-		"deploy": "npx wrangler pages deploy ./public",
-		"db:init": "npx wrangler d1 execute geezzers-db --local --file=./database-schema.sql",
-		"db:create": "npx wrangler d1 create geezzers-db",
-		"db:test": "npx wrangler d1 execute geezzers-db --local --command=\"SELECT * FROM posts\""
+		"dev": "wrangler pages dev",
+		"deploy": "wrangler pages deploy",
+		"db:migrate:local": "wrangler d1 migrations apply geezzers-db --local",
+		"db:migrate:live": "wrangler d1 migrations apply geezzers-db --remote"
 	},
 	"devDependencies": {
 		"wrangler": "^4.43.0"
