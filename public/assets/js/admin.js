@@ -1,6 +1,6 @@
 // Admin page: sign in, moderate comments, and create or edit video posts.
 
-import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js?v=2";
+import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js?v=3";
 
 const $ = (id) => document.getElementById(id);
 
@@ -76,10 +76,46 @@ function formatBytes(bytes) {
 }
 
 // ---------- Sign in / out ----------
+// The bot check on the sign-in form. Only present when the site has Turnstile on.
+const loginCheck = { siteKey: null, widgetId: null, token: null, started: false };
+
+async function startLoginCheck() {
+	if (loginCheck.started) return;
+	loginCheck.started = true;
+	try {
+		const config = await api("/config");
+		if (!config.turnstileSiteKey) return;
+		loginCheck.siteKey = config.turnstileSiteKey;
+		const script = document.createElement("script");
+		script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+		script.async = true;
+		script.onload = () => {
+			loginCheck.widgetId = window.turnstile.render("#login-turnstile", {
+				sitekey: loginCheck.siteKey,
+				action: "login",
+				callback: (token) => (loginCheck.token = token),
+				"expired-callback": () => (loginCheck.token = null),
+				"error-callback": () => (loginCheck.token = null),
+			});
+		};
+		script.onerror = () => showNotice($("login-error"), "The bot check could not load. Check your connection or ad blocker and reload.");
+		document.head.append(script);
+	} catch {
+		loginCheck.started = false; // try again next time the form is shown
+	}
+}
+
+function resetLoginCheck() {
+	// Each token works once, so get a fresh one after every attempt.
+	loginCheck.token = null;
+	if (loginCheck.widgetId !== null && window.turnstile) window.turnstile.reset(loginCheck.widgetId);
+}
+
 function showLogin() {
 	$("app-view").hidden = true;
 	$("login-view").hidden = false;
 	$("login-form").username.focus();
+	startLoginCheck();
 }
 
 function showApp() {
@@ -93,12 +129,20 @@ $("login-form").addEventListener("submit", async (event) => {
 	const form = event.currentTarget;
 	const errorBox = $("login-error");
 	errorBox.hidden = true;
+	if (loginCheck.siteKey && !loginCheck.token) {
+		showNotice(errorBox, "Please wait for the bot check to finish, then sign in.");
+		return;
+	}
 	const button = form.querySelector("button");
 	button.disabled = true;
 	try {
 		await api("/admin/login", {
 			method: "POST",
-			body: { username: form.username.value, password: form.password.value },
+			body: {
+				username: form.username.value,
+				password: form.password.value,
+				turnstile_token: loginCheck.token,
+			},
 		});
 		form.reset();
 		showApp();
@@ -106,6 +150,7 @@ $("login-form").addEventListener("submit", async (event) => {
 		showNotice(errorBox, error.message);
 	} finally {
 		button.disabled = false;
+		resetLoginCheck();
 	}
 });
 

@@ -3,6 +3,7 @@
 import { HttpError, json, readJson, toIso } from "./http.js";
 import { ipHash } from "./auth.js";
 import { LIMITS, validateComment, hostOf } from "./sources.js";
+import { turnstileEnabled, verifyTurnstile } from "./turnstile.js";
 
 const COMMENTS_PER_10_MIN = 3;
 const COMMENTS_PER_DAY = 20;
@@ -128,53 +129,6 @@ export async function listComments({ env, args }) {
 	return json({ comments: thread, count });
 }
 
-// The widget's secret key. Stored on the Pages project as the secret
-// GEEZERS_TURNSTILE_KEY (TURNSTILE_SECRET also works).
-function turnstileSecret(env) {
-	return env.TURNSTILE_SECRET || env.GEEZERS_TURNSTILE_KEY || "";
-}
-
-function turnstileEnabled(env) {
-	return Boolean(env.TURNSTILE_SITE_KEY && turnstileSecret(env));
-}
-
-// Server-side Turnstile check. Fails closed: any doubt means the comment is refused.
-async function verifyTurnstile(request, env, token) {
-	const refused = new HttpError(403, "The bot check did not pass. Reload the page and try again.");
-	const allowedHosts = new Set(
-		String(env.TURNSTILE_HOSTNAMES || "")
-			.split(",")
-			.map((h) => h.trim())
-			.filter(Boolean)
-	);
-	if (typeof token !== "string" || !token || token.length > 2048 || !allowedHosts.size) {
-		throw refused;
-	}
-	let result;
-	try {
-		const response = await fetch(
-			"https://challenges.cloudflare.com/turnstile/v0/siteverify",
-			{
-				method: "POST",
-				headers: { "Content-Type": "application/x-www-form-urlencoded" },
-				signal: AbortSignal.timeout(10_000),
-				body: new URLSearchParams({
-					secret: turnstileSecret(env),
-					response: token,
-					remoteip: request.headers.get("CF-Connecting-IP") || "",
-				}),
-			}
-		);
-		if (!response.ok) throw new Error(`siteverify ${response.status}`);
-		result = await response.json();
-	} catch {
-		throw refused;
-	}
-	if (!result.success || result.action !== "comment" || !allowedHosts.has(result.hostname)) {
-		throw refused;
-	}
-}
-
 const RECEIVED =
 	"Thank you. Your comment is in the review queue. It will appear once a moderator has checked it and its sources against the Discussion Standards.";
 
@@ -193,7 +147,7 @@ export async function createComment({ request, env, args }) {
 	}
 
 	if (turnstileEnabled(env)) {
-		await verifyTurnstile(request, env, body.turnstile_token);
+		await verifyTurnstile(request, env, body.turnstile_token, "comment");
 	}
 
 	const fingerprint = await ipHash(request, env);

@@ -126,7 +126,7 @@ async function loadPartial(placeholderId, name) {
 	const placeholder = document.getElementById(placeholderId);
 	if (!placeholder) return null;
 	try {
-		const response = await fetch(`/assets/templates/${name}.html?v=2`);
+		const response = await fetch(`/assets/templates/${name}.html?v=3`);
 		if (response.ok) placeholder.innerHTML = await response.text();
 	} catch {
 		// The page still works without the shared piece.

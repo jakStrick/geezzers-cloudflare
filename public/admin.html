@@ -6,7 +6,7 @@
 		<meta name="robots" content="noindex, nofollow" />
 		<title>Geezzers Admin</title>
 		<link rel="icon" href="/favicon.ico" sizes="any" />
-		<link rel="stylesheet" href="/assets/css/admin.css?v=2" />
+		<link rel="stylesheet" href="/assets/css/admin.css?v=3" />
 	</head>
 	<body>
 		<!-- Sign in -->
@@ -21,6 +21,7 @@
 					Password
 					<input type="password" name="password" autocomplete="current-password" required />
 				</label>
+				<div id="login-turnstile"></div>
 				<div class="notice notice-error" id="login-error" role="alert" hidden></div>
 				<button class="btn btn-primary" type="submit">Sign in</button>
 			</form>
@@ -160,6 +161,6 @@
 			</section>
 		</div>
 
-		<script type="module" src="/assets/js/admin.js?v=2"></script>
+		<script type="module" src="/assets/js/admin.js?v=3"></script>
 	</body>
 </html>

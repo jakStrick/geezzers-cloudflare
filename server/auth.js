@@ -3,6 +3,7 @@
 // password itself is never stored in the browser.
 
 import { HttpError, json, readJson, cleanString } from "./http.js";
+import { turnstileEnabled, verifyTurnstile } from "./turnstile.js";
 
 const COOKIE = "gz_admin";
 const SESSION_HOURS = 12;
@@ -114,6 +115,9 @@ export async function login({ request, env }) {
 	}
 
 	const body = await readJson(request);
+	if (turnstileEnabled(env)) {
+		await verifyTurnstile(request, env, body.turnstile_token, "login");
+	}
 	const username = cleanString(body.username, 200);
 	const password = typeof body.password === "string" ? body.password : "";
 

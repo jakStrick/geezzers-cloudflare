@@ -627,3 +627,7 @@ textarea {
 		padding: 1rem;
 	}
 }
+
+#login-turnstile:not(:empty) {
+	min-height: 65px;
+}
