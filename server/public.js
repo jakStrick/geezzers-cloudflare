@@ -128,8 +128,14 @@ export async function listComments({ env, args }) {
 	return json({ comments: thread, count });
 }
 
+// The widget's secret key. Stored on the Pages project as the secret
+// GEEZERS_TURNSTILE_KEY (TURNSTILE_SECRET also works).
+function turnstileSecret(env) {
+	return env.TURNSTILE_SECRET || env.GEEZERS_TURNSTILE_KEY || "";
+}
+
 function turnstileEnabled(env) {
-	return Boolean(env.TURNSTILE_SITE_KEY && env.TURNSTILE_SECRET);
+	return Boolean(env.TURNSTILE_SITE_KEY && turnstileSecret(env));
 }
 
 // Server-side Turnstile check. Fails closed: any doubt means the comment is refused.
@@ -153,7 +159,7 @@ async function verifyTurnstile(request, env, token) {
 				headers: { "Content-Type": "application/x-www-form-urlencoded" },
 				signal: AbortSignal.timeout(10_000),
 				body: new URLSearchParams({
-					secret: env.TURNSTILE_SECRET,
+					secret: turnstileSecret(env),
 					response: token,
 					remoteip: request.headers.get("CF-Connecting-IP") || "",
 				}),
