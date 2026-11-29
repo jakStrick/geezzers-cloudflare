@@ -1,6 +1,6 @@
 // Admin page: sign in, moderate comments, and create or edit video posts.
 
-import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js";
+import { h, api, ApiError, formatDate, formatDuration, timeAgo, plural } from "./site.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 

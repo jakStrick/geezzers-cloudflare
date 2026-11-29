@@ -2,7 +2,7 @@
 
 import {
 	h, api, formatDate, formatDuration, timeAgo, plural, textToParagraphs, externalLink,
-} from "./site.js";
+} from "./site.js?v=2";
 
 const slug = decodeURIComponent(location.pathname.replace(/\/$/, "").split("/").pop() || "");
 const $ = (id) => document.getElementById(id);
