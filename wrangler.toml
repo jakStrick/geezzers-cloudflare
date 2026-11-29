@@ -9,11 +9,12 @@ compatibility_date = "2025-10-26"
 
 [vars]
 SITE_NAME = "The Geezzers' Gazzette"
-# Turnstile (bot check on the comment form). Leave blank to keep it switched off.
-TURNSTILE_SITE_KEY = ""
+# Turnstile (bot check on the comment form). The site key is public. The check only
+# switches on once the TURNSTILE_SECRET secret is also set on the Pages project.
+TURNSTILE_SITE_KEY = "0x4AAAAAAGX4tKiRqcf8LkVu"
 # Comma-separated hostnames the comment form is served from, e.g.
 # "geezzersgazzette.com,www.geezzersgazzette.com"
-TURNSTILE_HOSTNAMES = ""
+TURNSTILE_HOSTNAMES = "geezzersgazzette.com,www.geezzersgazzette.com"
 
 [[d1_databases]]
 binding = "DB"
