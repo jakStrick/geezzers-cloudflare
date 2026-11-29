@@ -2,7 +2,7 @@
 	"name": "geezzers-cloudflare",
 	"version": "2.0.0",
 	"description": "The Geezzers' Gazzette - video posts with sourced, moderated discussion",
-	"author": "The Geezzers",
+	"author": "The Geezzers' Gazzette",
 	"license": "UNLICENSED",
 	"private": true,
 	"scripts": {

@@ -1,6 +1,6 @@
 // Home page: the latest video up top, earlier videos in a grid below.
 
-import { h, api, formatDate, formatDuration, plural } from "./site.js?v=4";
+import { h, api, formatDate, formatDuration, plural } from "./site.js?v=5";
 
 function thumbnail(post, className) {
 	const duration = formatDuration(post.duration_seconds);

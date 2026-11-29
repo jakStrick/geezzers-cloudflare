@@ -1,8 +1,8 @@
-// A single video post: player, the Geezzers' sources, and the moderated discussion.
+// A single video post: player, the post's sources, and the moderated discussion.
 
 import {
 	h, api, formatDate, formatDuration, timeAgo, plural, textToParagraphs, externalLink,
-} from "./site.js?v=4";
+} from "./site.js?v=5";
 
 const slug = decodeURIComponent(location.pathname.replace(/\/$/, "").split("/").pop() || "");
 const $ = (id) => document.getElementById(id);

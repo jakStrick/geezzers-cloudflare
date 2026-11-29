@@ -141,11 +141,6 @@ nav {
 	background-color: #f0f0f0;
 }
 
-.geezzers img:nth-child(2) {
-	margin-left: -15px;
-	z-index: 1;
-}
-
 /* Tagline and Established */
 .tagline-wrapper {
 	display: flex;
